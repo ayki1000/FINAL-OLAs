@@ -63,17 +63,17 @@ cor(newhomesny$pris, newhomesny$størrelse)
 
 #Opgave 2.3 
 
-model1 <- lm(kvmpris ~ mdudg, data = newhomesny)
-model2 <- lm(kvmpris ~ pris, data = newhomesny)
-model3 <- lm(kvmpris ~ størrelse, data = newhomesny)
-model4 <- lm(kvmpris ~ grund, data = newhomesny)
-model5 <- lm(kvmpris ~ værelser, data = newhomesny)
+model1 <- lm(kvmpris ~ liggetid, data = newhomesny)
+model2 <- lm(kvmpris ~ størrelse, data = newhomesny)
+model3 <- lm(kvmpris ~ grund, data = newhomesny)
+model4 <- lm(kvmpris ~ værelser, data = newhomesny)
+model5 <- lm(kvmpris ~ alder, data = newhomesny)
 
-kor_data <- newhomesny[, c("kvmpris",
-                           "mdudg",
+kor_data <- newhomesny[, c("liggetid",
                            "pris",
                            "størrelse",
                            "grund",
+                           "alder",
                            "værelser")]
 cor(kor_data)
 #Opgave 3
