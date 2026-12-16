@@ -1,4 +1,4 @@
-##Assignment 1.1 - Find data
+##Opgave 1.1 - Find data
 ##The data on properties for sale in Assignment 1 was obtained by web scraping boligsiden.dk.
 ##There is a CSV file in the folder containing the OLA assignment. Below are two images from
 ##boligsiden.dk. Find the two rows in the CSV file that match the two houses.
@@ -52,6 +52,11 @@ newhomesny$mdudg <- as.numeric(gsub("[^0-9]", "", newhomesny$mdudg))
 newhomesny$grund <- as.numeric(gsub("[^0-9]", "", newhomesny$grund))
 newhomesny$liggetid <- as.numeric(gsub("[^0-9]", "", newhomesny$liggetid))
 
+newhomesny$vej <- as.factor(newhomesny$vej)
+newhomesny$vejnr <- as.factor(newhomesny$vejnr)
+newhomesny$postnr <- as.factor(newhomesny$postnr)
+newhomesny$by <- as.factor(newhomesny$by)
+
 View(newhomesny)
 
 summary(newhomesny)
@@ -63,11 +68,15 @@ cor(newhomesny$pris, newhomesny$størrelse)
 
 #Opgave 2.3 
 
+newhomesny$alder <- 2026 - newhomesny$opført
+
 model1 <- lm(kvmpris ~ liggetid, data = newhomesny)
 model2 <- lm(kvmpris ~ størrelse, data = newhomesny)
 model3 <- lm(kvmpris ~ grund, data = newhomesny)
 model4 <- lm(kvmpris ~ værelser, data = newhomesny)
 model5 <- lm(kvmpris ~ alder, data = newhomesny)
+
+
 
 kor_data <- newhomesny[, c("liggetid",
                            "pris",
@@ -76,6 +85,7 @@ kor_data <- newhomesny[, c("liggetid",
                            "alder",
                            "værelser")]
 cor(kor_data)
+
 #Opgave 3
 
 
@@ -119,7 +129,11 @@ BarPlot1 <- function() {
 
 BarPlot2 <- function() {
   sekstusind <- replicate(1000000, SeksTerninger())
-  qplot(sekstusind, geom = "histogram", binwidth = 1,main = "Sum af seks terninger", xlab = "Sum", ylab = "Antal")
+  qplot(sekstusind, geom = "histogram", 
+        binwidth = 1,
+        main = "Sum af seks terninger", 
+        xlab = "Sum", 
+        ylab = "Antal")
 }
 
 #Opgave 3.4 
@@ -127,7 +141,6 @@ FastRække <- 2:6
 TilfældigRække <- sample(c(1, 2, 3, 5, 6))
 matrix_data <- cbind(FastRække, TilfældigRække)
 
-#Overstående er opdelt, understående er en funktion så man får et nyt hver gang.
 
 Matrix1 <- function() {
   FastRække <- 2:6
@@ -135,6 +148,9 @@ Matrix1 <- function() {
   matrix_data <- cbind(FastRække, TilfældigRække)
   matrix_data
 }
+
+#Overstående er opdelt, understående er en funktion så man får et nyt hver gang.
+
 
 #Opgave 4
 
@@ -174,8 +190,3 @@ DataNy4 <- pivot_wider(
   names_from = Klasse,
   values_from = Obs
 )
-
-
-##1.3
-
-
